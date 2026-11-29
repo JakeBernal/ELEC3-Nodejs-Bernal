@@ -26,6 +26,22 @@ if (command === "create") {
   } else {
     console.log(fs.readFileSync(filePath, "utf8"));
   }
+} else if (command === "update") {
+  const filePath = path.join(filesDir, fileName);
+  if (!fs.existsSync(filePath)) {
+    console.log(`Error: ${fileName} does not exist.`);
+  } else {
+    fs.appendFileSync(filePath, "\n" + content, "utf8");
+    console.log(`Updated ${fileName}`);
+  }
+} else if (command === "delete") {
+  const filePath = path.join(filesDir, fileName);
+  if (!fs.existsSync(filePath)) {
+    console.log(`Error: ${fileName} does not exist.`);
+  } else {
+    fs.unlinkSync(filePath);
+    console.log(`Deleted ${fileName}`);
+  }
 } else {
-  console.log("Commands: create, read");
+  console.log("Commands: create, read, update, delete");
 }
