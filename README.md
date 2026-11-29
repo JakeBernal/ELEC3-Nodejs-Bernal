@@ -48,7 +48,7 @@ This repository contains my laboratory outputs for the ELEC 3 – Node.js Self-P
   npm start
   ```
 * **Sample Output:**
-  ![N1 Output](set1/n1-setup/screenshots/n1_output.png)
+  ![N1 Output](set1/n1-setup/screenshots/npm.png)
 
 ---
 
@@ -61,7 +61,7 @@ This repository contains my laboratory outputs for the ELEC 3 – Node.js Self-P
   node index.js add 12 8
   ```
 * **Sample Output:**
-  ![N2 Output](set1/n2-calculator/screenshots/n2_output.png)
+  ![N2 Output](set1/n2-calculator/screenshots/n2calculator.png)
 
 ---
 
@@ -78,7 +78,7 @@ This repository contains my laboratory outputs for the ELEC 3 – Node.js Self-P
   node index.js delete notes.txt
   ```
 * **Sample Output:**
-  ![N3 Output](set1/n3-file-manager/screenshots/n3_output.png)
+  ![N3 Output](set1/n3-file-manager/screenshots/image.png)
 
 ---
 
