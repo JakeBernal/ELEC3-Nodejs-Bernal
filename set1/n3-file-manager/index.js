@@ -42,6 +42,21 @@ if (command === "create") {
     fs.unlinkSync(filePath);
     console.log(`Deleted ${fileName}`);
   }
+} else if (command === "list") {
+  const allFiles = fs.readdirSync(filesDir).filter((f) => f !== ".gitkeep");
+  if (allFiles.length === 0) {
+    console.log("No files found.");
+  } else {
+    console.log("=== Files List (Noel Jake Bernal) ===");
+    for (const file of allFiles) {
+      const filePath = path.join(filesDir, file);
+      console.log(`Path:      ${filePath}`);
+      console.log(`Name:      ${path.basename(filePath)}`);
+      console.log(`Extension: ${path.extname(filePath)}`);
+      console.log(`Contents:  ${fs.readFileSync(filePath, "utf8")}`);
+      console.log("-----------------------------------");
+    }
+  }
 } else {
-  console.log("Commands: create, read, update, delete");
+  console.log("Commands: create, read, update, delete, list");
 }
