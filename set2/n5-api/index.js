@@ -2,3 +2,11 @@
 // Section: IV-BSIT A
 // Activity: N5 - REST-style API
 // Date: December 3, 2026
+
+const http = require("http");
+const PORT = 8000;
+let students = [
+  { id: 1, name: "Noel Jake Bernal", course: "BSIT" },
+  { id: 2, name: "Juan Dela Cruz", course: "BSIT" },
+  { id: 3, name: "Maria Santos", course: "BSCS" },
+];
