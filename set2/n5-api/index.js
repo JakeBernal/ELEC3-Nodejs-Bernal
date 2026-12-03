@@ -19,4 +19,32 @@ const server = http.createServer((req, res) => {
   const parts = req.url.split("/"); // e.g. ["", "api", "students", "1"]
   const id = Number(parts[3]);
  
+// GET /api/students
+  if (req.url === "/api/students" && req.method === "GET") {
+    return sendJSON(res, 200, students);
+  }
+// GET /api/students/:id
+  if (req.url.startsWith("/api/students/") && req.method === "GET") {
+    const student = students.find((s) => s.id === id);
+    if (!student) return sendJSON(res, 404, { message: "Student not found" });
+    return sendJSON(res, 200, student);
+  }
+
+// POST /api/students
+  if (req.url === "/api/students" && req.method === "POST") {
+    let body = "";
+    req.on("data", (chunk) => (body += chunk));
+    req.on("end", () => {
+      const { name, course } = JSON.parse(body);
+      const newStudent = { id: students.length + 1, name, course };
+      students.push(newStudent);
+      sendJSON(res, 201, newStudent);
+    });
+    return;
+  } 
+
+
+});
+server.listen(PORT, () => {
+  console.log(`API running at http://localhost:${PORT}`);
 });
