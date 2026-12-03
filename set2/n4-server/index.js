@@ -10,6 +10,9 @@ const server = http.createServer((req, res) => {
   if (req.url === "/") {
     res.writeHead(200, { "Content-Type": "text/html" });
     res.end("<h1>Home</h1><p>Noel Jake Bernal - IV-BSIT A</p>");
+  }else if (req.url === "/about") {
+    res.writeHead(200, { "Content-Type": "text/html" });
+    res.end("<h1>About</h1><p>Short description of yourself here.</p>");
   }
 });
 
