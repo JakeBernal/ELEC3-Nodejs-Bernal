@@ -10,3 +10,8 @@ let students = [
   { id: 2, name: "Juan Dela Cruz", course: "BSIT" },
   { id: 3, name: "Maria Santos", course: "BSCS" },
 ];
+
+function sendJSON(res, statusCode, data) {
+  res.writeHead(statusCode, { "Content-Type": "application/json" });
+  res.end(JSON.stringify(data));
+}
