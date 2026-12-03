@@ -15,3 +15,8 @@ function sendJSON(res, statusCode, data) {
   res.writeHead(statusCode, { "Content-Type": "application/json" });
   res.end(JSON.stringify(data));
 }
+const server = http.createServer((req, res) => {
+  const parts = req.url.split("/"); // e.g. ["", "api", "students", "1"]
+  const id = Number(parts[3]);
+ 
+});
