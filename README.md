@@ -93,7 +93,7 @@ This repository contains my laboratory outputs for the ELEC 3 – Node.js Self-P
   node index.js
   ```
 * **Sample Output:**
-  ![N4 Output](set2/n4-server/screenshots/home.png)
+  ![N4 Output](set2/n4-server/screenshots/n4_output.png)
 
 ---
 
