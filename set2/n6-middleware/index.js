@@ -11,7 +11,12 @@ let students = [
   { id: 2, name: "Juan Dela Cruz", course: "BSIT" },
   { id: 3, name: "Maria Santos", course: "BSCS" },
 ];
-
+// Middleware 1: Logs HTTP method, URL, and date/time for every request
+function logger(req, res, next) {
+  const timestamp = new Date().toLocaleString();
+  console.log(`[${timestamp}] ${req.method} ${req.url}`);
+  next();
+}
 
 server.listen(PORT, () => {
   console.log(`API with middleware running at http://localhost:${PORT}`);
