@@ -11,10 +11,17 @@ let students = [
   { id: 2, name: "Juan Dela Cruz", course: "BSIT" },
   { id: 3, name: "Maria Santos", course: "BSCS" },
 ];
+
 // Middleware 1: Logs HTTP method, URL, and date/time for every request
 function logger(req, res, next) {
   const timestamp = new Date().toLocaleString();
   console.log(`[${timestamp}] ${req.method} ${req.url}`);
+  next();
+}
+
+// Middleware 2: Sets Content-Type: application/json for all API responses
+function jsonMiddleware(req, res, next) {
+  res.setHeader("Content-Type", "application/json");
   next();
 }
 
